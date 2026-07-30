@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIRO MARKET - Informes</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #3498db;
+            --success-color: #2ecc71;
+            --bg-color: #ecf0f1;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            /* Removido para que el navbar ocupe el 100% */
+        }
+
+        /* --- NUEVO NAVBAR CON LOGO KIRO MARKET --- */
+        .navbar {
+            background-color: var(--primary-color);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .navbar-brand img {
+            height: 50px;
+            /* Ajusta este valor si tu logo es más grande o más pequeño */
+            object-fit: contain;
+            border-radius: 5px;
+            /* Opcional por si el logo tiene fondo */
+        }
+
+        .navbar-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            padding: 10px 20px;
+            color: white;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-menu a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-menu a.active {
+            background-color: var(--accent-color);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        /* --- CONTENIDO PRINCIPAL --- */
+        .container {
+            padding: 0 30px 40px 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        .header p {
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+
+        /* Grid del Dashboard */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        /* Estilo de las Tarjetas (KPIs) */
+        .kpi-card {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.2s ease-in-out;
+            border-top: 4px solid var(--accent-color);
+        }
+
+        .kpi-card.success {
+            border-top-color: var(--success-color);
+        }
+
+        .kpi-card.primary {
+            border-top-color: var(--primary-color);
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .kpi-title {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .kpi-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        .loading {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            display: none;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR CON LOGO -->
+    <nav class="navbar">
+        <a href="/" class="navbar-brand">
+            <!-- Asegúrate de que la ruta del logo coincida con el nombre exacto de tu archivo -->
+            <img src="Logo Kiro.png" alt="Logo Kiro Market">
+            <span class="navbar-title">KIRO MARKET</span>
+        </a>
+        <div class="nav-menu">
+            <a href="inventario.html">Inventario</a>
+            <a href="ventas.html">Ventas</a>
+            <a href="compras.html">Compras</a>
+            <a href="informes.html" class="active">Informes</a>
+        </div>
+    </nav>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div class="container">
+        <div class="header">
+            <h1>Dashboard de Rendimiento</h1>
+            <p>Resumen de los últimos 7 días (Cálculo por Costo Promedio Ponderado)</p>
+        </div>
+
+        <div id="loadingIndicator" class="loading">Cargando métricas...</div>
+
+        <div class="dashboard-grid">
+            <!-- Tarjeta 1: Transacciones -->
+            <div class="kpi-card primary">
+                <div class="kpi-title">Transacciones Semanales</div>
+                <div class="kpi-value" id="val-transacciones">0</div>
+            </div>
+
+            <!-- Tarjeta 2: Ingresos Brutos -->
+            <div class="kpi-card">
+                <div class="kpi-title">Ingresos Brutos</div>
+                <div class="kpi-value" id="val-ingresos">$0.00</div>
+            </div>
+
+            <!-- Tarjeta 3: Utilidades Netas -->
+            <div class="kpi-card success">
+                <div class="kpi-title">Utilidad Neta</div>
+                <div class="kpi-value" id="val-utilidades">$0.00</div>
+            </div>
+
+            <!-- Tarjeta 4: Margen de Utilidad -->
+            <div class="kpi-card success">
+                <div class="kpi-title">Margen de Utilidad</div>
+                <div class="kpi-value" id="val-margen">0%</div>
+            </div>
+
+            <!-- Tarjeta 5: Ticket Promedio -->
+            <div class="kpi-card primary">
+                <div class="kpi-title">Ticket Promedio</div>
+                <div class="kpi-value" id="val-ticket-promedio">$0.00</div>
+            </div>
+
+            <!-- Tarjeta 6: Artículos por Ticket -->
+            <div class="kpi-card">
+                <div class="kpi-title">Artículos por Ticket</div>
+                <div class="kpi-value" id="val-articulos-ticket">0.00</div>
+            </div>
+
+            <!-- Tarjeta 7: Clientes Nuevos -->
+            <div class="kpi-card">
+                <div class="kpi-title">Clientes Nuevos</div>
+                <div class="kpi-value" id="val-clientes">N/A</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const formatearMoneda = (valor) => {
+            return new Intl.NumberFormat('es-MX', {
+                style: 'currency',
+                currency: 'MXN'
+            }).format(valor || 0);
+        };
+
+        const formatearPorcentaje = (valor) => {
+            return (valor || 0).toFixed(2) + '%';
+        };
+
+        const cargarMeticas = async () => {
+            const loading = document.getElementById('loadingIndicator');
+            loading.style.display = 'block';
+
+            try {
+                // Hacemos la petición a la ruta en server.js
+                const respuesta = await fetch('/informe/semanal');
+
+                if (!respuesta.ok) {
+                    throw new Error('Error en la respuesta del servidor');
+                }
+
+                const datos = await respuesta.json();
+
+                // Actualizamos el DOM
+                document.getElementById('val-transacciones').innerText = datos.transacciones || 0;
+                document.getElementById('val-ingresos').innerText = formatearMoneda(datos.ingresosBrutos);
+                document.getElementById('val-utilidades').innerText = formatearMoneda(datos.utilidades);
+                document.getElementById('val-margen').innerText = formatearPorcentaje(datos.margenUtilidad);
+                document.getElementById('val-ticket-promedio').innerText = formatearMoneda(datos.ticketPromedio);
+                document.getElementById('val-articulos-ticket').innerText = (datos.articulosPorTicket || 0).toFixed(2);
+                document.getElementById('val-clientes').innerText = datos.clientesNuevos || "N/A";
+
+            } catch (error) {
+                console.error("Error al cargar el informe:", error);
+                alert("Hubo un problema al cargar los datos del informe. Revisa la consola para más detalles.");
+            } finally {
+                loading.style.display = 'none';
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', cargarMeticas);
+    </script>
+</body>
+
+</html>

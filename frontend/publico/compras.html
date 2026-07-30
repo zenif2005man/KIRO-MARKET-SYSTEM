@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compras - KIRO MARKET</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background-color: #f4f7f6; color: #333; }
+        
+        /* Menú de navegación */
+        nav { 
+            background-color: #2c3e50; 
+            padding: 10px 20px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .brand { 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+            color: #ecf0f1; 
+            font-size: 24px; 
+            font-weight: 800; 
+            letter-spacing: 1px; 
+        }
+        .brand img { 
+            height: 50px; 
+            width: 50px; 
+            object-fit: cover; 
+            border-radius: 50%; 
+            background-color: white; 
+            border: 2px solid #ecf0f1; 
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+        .nav-links a { 
+            color: #ecf0f1; 
+            text-decoration: none; 
+            margin-left: 20px; 
+            font-weight: bold; 
+            font-size: 16px; 
+            transition: color 0.3s, background-color 0.3s; 
+        }
+        .nav-links a:hover { color: #3498db; }
+        
+        /* Contenedores generales */
+        .container { max-width: 1000px; margin: 30px auto; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h2 { border-bottom: 2px solid #3498db; padding-bottom: 10px; color: #2c3e50; }
+        h3 { margin-top: 25px; color: #34495e; }
+        
+        /* Tablas Responsive */
+        .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 15px; }
+        table { width: 100%; border-collapse: collapse; min-width: 600px; font-size: 15px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #ecf0f1; color: #2c3e50; }
+        
+        /* Formularios */
+        .form-group { margin-bottom: 15px; display: flex; flex-direction: column; width: 100%; }
+        .flex-row { display: flex; gap: 20px; width: 100%; }
+        label { font-weight: bold; margin-bottom: 5px; }
+        input, select { padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 15px; width: 100%; box-sizing: border-box; }
+        button { background-color: #3498db; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 4px; font-size: 16px; margin-top: 10px; width: 100%; max-width: 300px; }
+        button:hover { background-color: #2980b9; }
+        .btn-success { background-color: #2ecc71; max-width: none; }
+        .btn-success:hover { background-color: #27ae60; }
+        .btn-danger { background-color: #e74c3c; padding: 6px 12px; font-size: 14px; margin: 0; width: auto; max-width: none; }
+        .btn-danger:hover { background-color: #c0392b; }
+
+        /* Media Queries para Celulares */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+            .nav-links a {
+                margin-left: 0;
+                font-size: 14px;
+                padding: 8px 12px;
+                background-color: rgba(255, 255, 255, 0.1);
+                border-radius: 5px;
+            }
+            .container {
+                margin: 15px;
+                padding: 15px;
+            }
+            .flex-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            button {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="brand">
+            <img src="Logo Kiro.png" alt="Logo Kiro Market">
+            <span>KIRO MARKET</span>
+        </div>
+        <div class="nav-links">
+            <a href="inventario.html">Inventario</a>
+            <a href="ventas.html">Hacer Venta</a>
+            <a href="ver_ventas.html">Ver Ventas</a>
+            <a href="compras.html">Hacer Compra</a>
+            <a href="ver_compras.html">Ver Compras</a>
+            <a href="informes.html">Informes</a>
+        </div>
+    </nav>
+    <div class="container">
+        
+<h2>Hacer Compra a Proveedor</h2>
+<form id="form-compra">
+    <div class="form-group">
+        <label>Seleccionar Producto (Barcode):</label> 
+        <select id="barcode" required></select>
+    </div>
+    <div class="flex-row">
+        <div class="form-group">
+            <label>Cantidad a comprar:</label> 
+            <input type="number" id="cantidad" min="1" required>
+        </div>
+        <div class="form-group">
+            <label>Costo Unitario (Modificable):</label> 
+            <input type="number" id="costo" step="0.01" required>
+        </div>
+    </div>
+    <button type="submit">Agregar a la Orden</button>
+</form>
+
+<h3>Orden de Compra</h3>
+<div class="table-responsive">
+    <table id="tabla-carrito">
+        <thead>
+            <tr>
+                <th>Barcode</th><th>Producto</th><th>Cantidad</th><th>Costo Unit.</th><th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+<h3 id="total">Total: $0.00</h3>
+<button id="btn-comprar" class="btn-success">Registrar Compra y Actualizar Inventario</button>
+
+    </div>
+    <script>
+    let carrito = [];
+    let productos = [];
+
+    async function cargarProductos() {
+        const res = await fetch('/inventario/');
+        productos = await res.json();
+        const select = document.getElementById('barcode');
+        select.innerHTML = '<option value="">Seleccione un producto</option>';
+        productos.forEach(p => {
+            const opt = document.createElement('option');
+            opt.value = p.barcode;
+            opt.textContent = `${p.nombre} (Stock actual: ${p.stock})`;
+            opt.dataset.costo = p.costo;
+            opt.dataset.nombre = p.nombre;
+            select.appendChild(opt);
+        });
+    }
+    
+    document.getElementById('barcode').addEventListener('change', (e) => {
+        const select = e.target;
+        if(select.value) {
+            document.getElementById('costo').value = select.options[select.selectedIndex].dataset.costo;
+        } else {
+            document.getElementById('costo').value = '';
+        }
+    });
+
+    function renderCarrito() {
+        const tbody = document.querySelector('#tabla-carrito tbody');
+        tbody.innerHTML = '';
+        let total = 0;
+        carrito.forEach(item => {
+            const sub = item.cantidad * item.costo;
+            total += sub;
+            tbody.innerHTML += `<tr>
+                <td>${item.barcode}</td>
+                <td>${item.nombre}</td>
+                <td>${item.cantidad}</td>
+                <td>$${item.costo.toFixed(2)}</td>
+                <td>$${sub.toFixed(2)}</td>
+            </tr>`;
+        });
+        document.getElementById('total').textContent = `Total: $${total.toFixed(2)}`;
+    }
+
+    document.getElementById('form-compra').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const select = document.getElementById('barcode');
+        if(!select.value) return;
+        
+        const barcode = select.value;
+        const nombre = select.options[select.selectedIndex].dataset.nombre;
+        const cantidad = parseInt(document.getElementById('cantidad').value);
+        const costo = parseFloat(document.getElementById('costo').value);
+        
+        carrito.push({ barcode, nombre, cantidad, costo });
+        renderCarrito();
+        document.getElementById('cantidad').value = '';
+    });
+
+    document.getElementById('btn-comprar').addEventListener('click', async () => {
+        if(carrito.length === 0) return alert('La orden está vacía');
+        
+        try {
+            const res = await fetch('/compras/registrar', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ productos: carrito })
+            });
+            const data = await res.json();
+            if(data.ok) {
+                alert(`¡Compra Registrada! Folio #: ${data.folio} | Total: $${data.total}`);
+                carrito = [];
+                renderCarrito();
+                cargarProductos(); 
+            } else {
+                alert('Error al registrar compra: ' + data.msg);
+            }
+        } catch(e) {
+            alert('Error en la conexión con el servidor.');
+        }
+    });
+
+    cargarProductos();
+</script>
+</body>
+</html>
