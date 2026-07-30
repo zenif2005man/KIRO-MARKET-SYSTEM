@@ -22,10 +22,9 @@
             color: var(--text-color);
             margin: 0;
             padding: 0;
-            /* Removido para que el navbar ocupe el 100% */
         }
 
-        /* --- NUEVO NAVBAR CON LOGO KIRO MARKET --- */
+        /* --- NAVBAR CON LOGO KIRO MARKET --- */
         .navbar {
             background-color: var(--primary-color);
             padding: 15px 30px;
@@ -46,10 +45,8 @@
 
         .navbar-brand img {
             height: 50px;
-            /* Ajusta este valor si tu logo es más grande o más pequeño */
             object-fit: contain;
             border-radius: 5px;
-            /* Opcional por si el logo tiene fondo */
         }
 
         .navbar-title {
@@ -61,6 +58,8 @@
         .nav-menu {
             display: flex;
             gap: 10px;
+            flex-wrap: wrap; /* Permite que los botones bajen si no caben */
+            justify-content: center;
         }
 
         .nav-menu a {
@@ -155,6 +154,39 @@
             color: var(--accent-color);
             display: none;
             margin-bottom: 20px;
+        }
+
+        /* --- ADAPTACIÓN RESPONSIVE PARA MÓVILES --- */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+            
+            .navbar-title {
+                font-size: 1.2rem;
+            }
+            
+            .nav-menu {
+                width: 100%;
+                gap: 5px;
+            }
+            
+            .nav-menu a {
+                flex: 1 1 45%; /* En móviles, los botones tomarán la mitad del ancho */
+                text-align: center;
+                padding: 8px 10px;
+                font-size: 0.9rem;
+            }
+            
+            .container {
+                padding: 0 15px 20px 15px; /* Menos padding lateral en teléfonos */
+            }
+            
+            .kpi-value {
+                font-size: 1.6rem; /* Texto un poco más pequeño para que no se desborde */
+            }
         }
     </style>
 </head>
